@@ -73,6 +73,24 @@ nav a.active::after {
   content: "";
 }
 
+.favorites-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.nav-count {
+  display: grid;
+  min-width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.68rem;
+  line-height: 1;
+}
+
 @media (max-width: 640px) {
   .header-inner {
     width: calc(100% - 32px);

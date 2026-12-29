@@ -7,6 +7,14 @@
 
     <nav aria-label="Primary navigation">
       <a routerLink="/events" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Events</a>
+      <a routerLink="/favorites" routerLinkActive="active" class="favorites-link">
+        Favorites
+        @if (favoritesCount() > 0) {
+          <span class="nav-count" [attr.aria-label]="favoritesCount() + ' saved favorites'">
+            {{ favoritesCount() }}
+          </span>
+        }
+      </a>
       <a routerLink="/about" routerLinkActive="active">About</a>
     </nav>
   </div>

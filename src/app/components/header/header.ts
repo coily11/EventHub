@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { FavoritesService } from '../../services/favorites.service';
 
 @Component({
   selector: 'app-header',
@@ -9,4 +10,6 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 })
 export class Header {
   readonly title = signal('EventHub');
+  private readonly favorites = inject(FavoritesService);
+  readonly favoritesCount = computed(() => this.favorites.ids().length);
 }

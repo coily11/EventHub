@@ -4,4 +4,14 @@ import { Injectable, signal } from '@angular/core';
 @Injectable({ providedIn: 'root' })
 export class FavoritesService {
   readonly ids = signal<number[]>([]);
+
+  toggle(id: number): void {
+    this.ids.update((ids) =>
+      ids.includes(id) ? ids.filter((favoriteId) => favoriteId !== id) : [...ids, id],
+    );
+  }
+
+  isFavorite(id: number): boolean {
+    return this.ids().includes(id);
+  }
 }
