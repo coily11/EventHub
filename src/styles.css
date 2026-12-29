@@ -1,0 +1,39 @@
+:root {
+  --ink: #18212f;
+  --muted: #687184;
+  --line: #e7e9ee;
+  --paper: #ffffff;
+  --canvas: #f6f7f9;
+  --navy: #18233a;
+  --accent: #ed6a3a;
+  --accent-soft: #fff0e9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background:
+    radial-gradient(circle at 5% 20%, rgba(237, 106, 58, 0.035), transparent 24rem),
+    var(--canvas);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}

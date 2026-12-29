@@ -1,0 +1,38 @@
+<section>
+  <div class="title-row">
+    <div>
+      <p class="eyebrow">Student Association</p>
+      <h1>Find your next <em>good thing.</em></h1>
+      <p class="subtitle">Workshops, talks, meetups and challenges selected for curious minds.</p>
+    </div>
+    <span class="counter" [class.has-favorites]="favoritesCount() > 0">
+      <span aria-hidden="true">★</span>
+      {{ favoritesCount() }} saved
+    </span>
+  </div>
+
+  <div class="filters" aria-label="Filter events by category">
+    @for (category of categories; track category) {
+      <button
+        type="button"
+        [class.active]="selectedCategory() === category"
+        [attr.aria-pressed]="selectedCategory() === category"
+        (click)="selectCategory(category)"
+      >
+        {{ category }}
+      </button>
+    }
+  </div>
+
+  <div class="grid">
+    @for (event of filteredEvents(); track event.id) {
+      <app-event-card
+        [event]="event"
+        [isFavorite]="favoriteIds().includes(event.id)"
+        (favoriteToggled)="toggleFavorite($event)"
+      />
+    } @empty {
+      <p class="empty">No events available</p>
+    }
+  </div>
+</section>

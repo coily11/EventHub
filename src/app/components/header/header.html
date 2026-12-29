@@ -1,0 +1,13 @@
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" routerLink="/events" aria-label="EventHub home">
+      <span class="logo-mark" aria-hidden="true">e.</span>
+      <span>{{ title() }}</span>
+    </a>
+
+    <nav aria-label="Primary navigation">
+      <a routerLink="/events" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Events</a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+    </nav>
+  </div>
+</header>

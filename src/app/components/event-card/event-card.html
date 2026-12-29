@@ -1,0 +1,38 @@
+<article class="card" [class.favorite]="isFavorite()">
+  <a class="visual" [routerLink]="['/events', event().id]" [attr.aria-label]="'View ' + event().title">
+    <img [src]="event().imageUrl" [alt]="''" />
+    <span class="category">{{ event().category }}</span>
+  </a>
+
+  <div class="content">
+    <h2>{{ event().title }}</h2>
+    <div class="meta">
+      <p><span aria-hidden="true">◷</span> {{ event().date | date: 'MMM d' }}</p>
+      <p class="place"><span aria-hidden="true">⌖</span> {{ event().place }}</p>
+      <p class="price">
+        @if (event().price === 0) {
+          Free
+        } @else {
+          {{ event().price | currency: 'TND ' : 'code' : '1.0-2' }}
+        }
+      </p>
+    </div>
+
+    <div class="actions">
+      <a class="details-link" [routerLink]="['/events', event().id]">
+        View details <span aria-hidden="true">↗</span>
+      </a>
+
+      <button
+        type="button"
+        class="favorite-button"
+        [class.active]="isFavorite()"
+        [attr.aria-label]="isFavorite() ? 'Remove ' + event().title + ' from favorites' : 'Save ' + event().title"
+        [attr.aria-pressed]="isFavorite()"
+        (click)="onToggleFavorite()"
+      >
+        {{ isFavorite() ? '★' : '☆' }}
+      </button>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,44 @@
+<a class="back" routerLink="/events"><span aria-hidden="true">←</span> Back to events</a>
+
+@if (event(); as item) {
+  <article class="details">
+    <div class="visual">
+      <img [src]="item.imageUrl" [alt]="item.title" />
+      <span class="category">{{ item.category }}</span>
+    </div>
+
+    <div class="content">
+      <p class="eyebrow">Event details</p>
+      <h1>{{ item.title }}</h1>
+
+      <dl class="facts">
+        <div>
+          <dt>Date</dt>
+          <dd>{{ item.date | date: 'EEEE, MMMM d, y' }}</dd>
+        </div>
+        <div>
+          <dt>Place</dt>
+          <dd>{{ item.place }}</dd>
+        </div>
+        <div>
+          <dt>Admission</dt>
+          <dd>
+            @if (item.price === 0) {
+              Free
+            } @else {
+              {{ item.price | currency: 'TND ' : 'code' : '1.0-2' }}
+            }
+          </dd>
+        </div>
+      </dl>
+
+      <p class="description">{{ item.description }}</p>
+    </div>
+  </article>
+} @else {
+  <article class="not-found">
+    <p class="eyebrow">404</p>
+    <h1>Event not found</h1>
+    <p>There is no event with the id "{{ id() }}".</p>
+  </article>
+}
