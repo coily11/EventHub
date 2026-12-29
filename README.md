@@ -37,6 +37,7 @@ src/app/
     event-list/
     event-card/
     event-details/
+    favorites/
     about/
     not-found/
   app.routes.ts
@@ -46,6 +47,7 @@ src/app/
 - **EventList**: holds the events, filters them by category and updates the favorites.
 - **EventCard**: displays one event received with `input()` and reports the favorite click with `output()`.
 - **EventDetails**: reads the `id` from the route and displays the matching event, or a "not found" message.
+- **Favorites**: displays the saved events and lets visitors remove them from their selection.
 - **About**: presents the application; it is loaded lazily with `loadComponent()`.
 - **NotFound**: displayed for any unknown URL.
 
@@ -59,6 +61,7 @@ the list page. They are reset when the browser page is reloaded.
 | `/`           | redirects to `/events` |
 | `/events`     | list of events        |
 | `/events/:id` | event details         |
+| `/favorites`  | saved events          |
 | `/about`      | presentation (lazy)   |
 | `**`          | page not found        |
 
@@ -67,6 +70,7 @@ the list page. They are reset when the browser page is reloaded.
 - List of 6 events in 4 categories, 2 of them free
 - Category filter, with a "No events available" message (choose "Sport" to see it)
 - Add and remove favorites, with a counter
+- Favorites page listing saved events, with an empty state and remove controls
 - Details page with handling of a non-existent id
 - Navigation with active link, redirect and 404 page
 - Lazy loading of the About page
@@ -80,6 +84,7 @@ the list page. They are reset when the browser page is reloaded.
 | Filter                | click "Workshop"                 | 2 cards                          |
 | Empty list            | click "Sport"                    | "No events available"            |
 | Favorites             | add, then remove                 | counter goes up, then down       |
+| Favorites page        | save an event, open "Favorites"  | saved event appears; remove it   |
 | Details               | click "View details"             | matching event                   |
 | Non-existent id       | open `/events/99`                | "Event not found"                |
 | Active link           | click "About"                    | "About" highlighted              |
